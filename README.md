@@ -349,13 +349,7 @@ This project is licensed under the MIT License.
 
 ---
 
-## 🔗 Project Information
 
-Lovable Project:
-
-https://lovable.dev/projects/f27353a2-4df0-4ebd-9e9b-99b8de42872d
-
----
 
 ## ⭐ If you found this project useful
 
