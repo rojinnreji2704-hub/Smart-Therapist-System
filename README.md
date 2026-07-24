@@ -1,73 +1,362 @@
+# 🎙️ AI Voice Transcription Web Application
 
+An AI-powered voice transcription web application built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, and **shadcn/ui**. The application allows users to record or upload audio, transcribe it using **OpenAI Whisper (via Hugging Face Inference API)**, and securely manage data using **Supabase**.
 
-## Project info
+---
 
-**URL**: https://lovable.dev/projects/f27353a2-4df0-4ebd-9e9b-99b8de42872d
+## 🚀 Features
 
-## How can I edit this code?
+- 🎤 Record audio directly from the browser
+- 📁 Upload audio files
+- 🤖 AI-powered speech-to-text transcription
+- 🌐 Whisper model integration through Hugging Face API
+- 🔐 User Authentication (Supabase Auth)
+- ☁️ Secure cloud database (Supabase)
+- 📱 Responsive UI
+- ⚡ Fast development with Vite
+- 🎨 Modern UI using Tailwind CSS & shadcn/ui
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## 🛠 Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/f27353a2-4df0-4ebd-9e9b-99b8de42872d) and start prompting.
+### Frontend
 
-Changes made via Lovable will be committed automatically to this repo.
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
 
-**Use your preferred IDE**
+### Backend
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Supabase
+  - Authentication
+  - PostgreSQL Database
+  - Storage (optional)
+  - Row Level Security (RLS)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### AI
 
-Follow these steps:
+- Hugging Face Inference API
+- OpenAI Whisper Model
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# 📂 Project Structure
 
-# Step 3: Install the necessary dependencies.
-npm i
+```
+src/
+│
+├── components/
+├── pages/
+├── hooks/
+├── services/
+│   ├── supabase.ts
+│   ├── whisper.ts
+│
+├── utils/
+├── lib/
+├── assets/
+└── App.tsx
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+public/
+```
+
+---
+
+# ⚙️ Installation
+
+## Clone the Repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+
+cd <PROJECT_NAME>
+```
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Start Development Server
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```
+http://localhost:5173
+```
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# 📦 Build
 
-## What technologies are used for this project?
+```bash
+npm run build
+```
 
-This project is built with:
+Preview production build:
 
-- Vite
-- TypeScript
+```bash
+npm run preview
+```
+
+---
+
+# 🌍 Environment Variables
+
+Create a `.env` file in the root directory.
+
+```env
+# Supabase
+VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+
+# Hugging Face
+VITE_HUGGINGFACE_API_KEY=hf_xxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+Never commit your `.env` file.
+
+---
+
+# 🔐 Supabase Setup
+
+## 1. Create a Supabase Project
+
+Go to
+
+https://supabase.com
+
+Create a new project.
+
+---
+
+## 2. Enable Authentication
+
+Authentication →
+
+Enable:
+
+- Email/Password
+- Google (optional)
+- GitHub (optional)
+
+---
+
+## 3. Create Database Tables
+
+Example:
+
+```sql
+create table transcriptions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id),
+  audio_url text,
+  transcript text,
+  created_at timestamp default now()
+);
+```
+
+---
+
+## 4. Enable Row Level Security
+
+Enable RLS.
+
+Example Policy:
+
+```sql
+create policy "Users can manage their own transcriptions"
+
+on transcriptions
+
+for all
+
+using (auth.uid() = user_id);
+```
+
+---
+
+# 🤖 Hugging Face Whisper Integration
+
+Create a Hugging Face account.
+
+https://huggingface.co
+
+Generate an Access Token.
+
+Go to:
+
+Settings → Access Tokens
+
+Create a Read Token.
+
+Store it inside:
+
+```env
+VITE_HUGGINGFACE_API_KEY=hf_xxxxxxxxxxxxxx
+```
+
+Example Whisper Model:
+
+```
+openai/whisper-large-v3
+```
+
+Example API Endpoint:
+
+```
+https://api-inference.huggingface.co/models/openai/whisper-large-v3
+```
+
+---
+
+# 🔄 AI Workflow
+
+```
+User Uploads Audio
+          │
+          ▼
+Frontend
+          │
+          ▼
+Hugging Face Whisper API
+          │
+          ▼
+Receive Transcript
+          │
+          ▼
+Store Transcript in Supabase
+          │
+          ▼
+Display Results
+```
+
+---
+
+# 📜 Available Scripts
+
+Start development
+
+```bash
+npm run dev
+```
+
+Build
+
+```bash
+npm run build
+```
+
+Preview production
+
+```bash
+npm run preview
+```
+
+Lint
+
+```bash
+npm run lint
+```
+
+---
+
+# 📡 Deployment
+
+This project can be deployed on:
+
+- Vercel
+- Netlify
+- GitHub Pages
+- Cloudflare Pages
+
+Remember to configure the environment variables in your deployment platform.
+
+---
+
+# 🔒 Security
+
+- Never expose API keys publicly.
+- Enable Supabase Row Level Security (RLS).
+- Validate uploaded audio files.
+- Restrict accepted audio formats.
+- Store secrets in environment variables.
+
+---
+
+# 📸 Future Enhancements
+
+- Speaker Identification
+- Real-time Streaming Transcription
+- Multiple Language Detection
+- Translation
+- AI Summary Generation
+- Export as PDF
+- Export as DOCX
+- Transcript Search
+- Chat with Transcript
+- Audio History Dashboard
+
+---
+
+# 👨‍💻 Development Workflow
+
+1. Create a feature branch.
+
+```bash
+git checkout -b feature/new-feature
+```
+
+2. Commit changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
+3. Push branch.
+
+```bash
+git push origin feature/new-feature
+```
+
+4. Open a Pull Request.
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+# 🙌 Acknowledgements
+
 - React
-- shadcn-ui
+- Vite
 - Tailwind CSS
+- shadcn/ui
+- Supabase
+- Hugging Face
+- OpenAI Whisper
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/f27353a2-4df0-4ebd-9e9b-99b8de42872d) and click on Share -> Publish.
+## 🔗 Project Information
 
-## Can I connect a custom domain to my Lovable project?
+Lovable Project:
 
-Yes, you can!
+https://lovable.dev/projects/f27353a2-4df0-4ebd-9e9b-99b8de42872d
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+---
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## ⭐ If you found this project useful
+
+Give the repository a ⭐ on GitHub to support the project.
